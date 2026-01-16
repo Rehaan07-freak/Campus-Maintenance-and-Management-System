@@ -1,0 +1,11 @@
+<svg width="120" height="64" viewBox="0 0 120 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="waveGradient" x1="0" y1="0" x2="120" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity="0.35" />
+      <stop offset="1" stop-color="#22c55e" stop-opacity="0.25" />
+    </linearGradient>
+  </defs>
+  <path d="M0 48C12 38 24 38 36 46C48 54 60 54 72 46C84 38 96 38 108 48C112 51.3333 116 53.3333 120 54V64H0V48Z" fill="url(#waveGradient)" />
+  <path d="M0 32C12 22 24 22 36 30C48 38 60 38 72 30C84 22 96 22 108 32C112 35.3333 116 37.3333 120 38V64H0V32Z" fill="url(#waveGradient)" opacity="0.6" />
+  <path d="M0 18C12 10 24 10 36 17C48 24 60 24 72 17C84 10 96 10 108 18C112 21.3333 116 23.3333 120 24V64H0V18Z" fill="url(#waveGradient)" opacity="0.4" />
+</svg>

@@ -1,0 +1,60 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Helper function to check if user is authenticated
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    // Helper function to check if uploaded file is an image
+    function isImage() {
+      return request.resource.contentType.matches('image/.*');
+    }
+    
+    // Helper function to check file size (max 5MB)
+    function isValidSize() {
+      return request.resource.size <= 5 * 1024 * 1024;
+    }
+    
+    // Rules for post images
+    match /posts/{imageId} {
+      // Anyone can view post images
+      allow read: if true;
+      
+      // Only authenticated users can upload post images
+      allow create: if isAuthenticated() && isImage() && isValidSize();
+      
+      // Only authenticated users can update images
+      allow update: if isAuthenticated() && isImage() && isValidSize();
+      
+      // Only authenticated users can delete images
+      allow delete: if isAuthenticated();
+    }
+    
+    // Rules for profile pictures
+    match /profile/{userId}_{timestamp} {
+      // Anyone can view profile pictures
+      allow read: if true;
+      
+      // Users can only upload their own profile picture
+      allow create: if isAuthenticated() && 
+                      request.auth.uid == userId && 
+                      isImage() && 
+                      isValidSize();
+      
+      // Users can only update their own profile picture
+      allow update: if isAuthenticated() && 
+                      request.auth.uid == userId && 
+                      isImage() && 
+                      isValidSize();
+      
+      // Users can only delete their own profile picture
+      allow delete: if isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    // Deny all other requests by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

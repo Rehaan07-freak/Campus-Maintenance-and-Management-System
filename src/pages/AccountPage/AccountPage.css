@@ -1,0 +1,324 @@
+.account-page {
+  min-height: 100vh;
+  background: var(--bg-account);
+  padding: var(--space-account) 16px;
+}
+
+.account-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  font-size: 0.95rem;
+}
+
+/* Tab Navigation */
+.account-tabs {
+  display: flex;
+  gap: 0;
+  background: transparent;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 16px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  font-size: 14px;
+  font-weight: 500;
+  color: #7d8597;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
+.tab-button:hover {
+  color: var(--text);
+}
+
+.tab-button.active {
+  color: var(--text);
+  border-bottom-color: #2a5bd7;
+}
+
+.tab-button svg {
+  stroke-width: 2;
+}
+
+/* Tab Content */
+.account-content {
+  background: transparent;
+  padding: 16px;
+  min-height: 500px;
+}
+
+/* Section Titles */
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 18px 0;
+}
+
+/* User Posts Section */
+.user-posts-section {
+  max-width: 935px;
+  margin: 0 auto;
+}
+
+.posts-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 12px;
+}
+
+.loading-spinner {
+  width: 32px;
+  height: 32px;
+  border: 3px solid #e3f2fd;
+  border-top: 3px solid #0095f6;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.posts-loading p {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.no-user-posts {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 300px;
+  gap: 12px;
+  padding: 40px 20px;
+}
+
+.no-user-posts svg {
+  color: #c7c7c7;
+  stroke-width: 1.5;
+}
+
+.no-user-posts h3 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.no-user-posts p {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.create-first-post-btn {
+  padding: 8px 20px;
+  background: #2a5bd7;
+  color: var(--text);
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-block;
+  margin-top: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.create-first-post-btn:hover {
+  background: #234fb7;
+}
+
+/* Posts Stats */
+.posts-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 16px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.stat-value {
+  display: block;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #7d8597;
+  letter-spacing: 0.04em;
+}
+
+.user-posts-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+}
+
+/* Settings Section */
+.settings-section {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.settings-group {
+  background: transparent;
+  padding: 16px 0;
+  margin-bottom: 12px;
+}
+
+.settings-group h3 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 12px 0;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-item {
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.settings-item:last-child {
+  margin-bottom: 0;
+}
+
+.settings-item label {
+  font-size: 13px;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.settings-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.settings-value {
+  font-size: 13px;
+  color: #7d8597;
+  font-family: monospace;
+}
+
+/* Danger Zone */
+.danger-zone {
+  background: rgba(237, 73, 86, 0.08);
+}
+
+.danger-zone h3 {
+  color: var(--danger);
+}
+
+.logout-button {
+  width: 100%;
+  padding: 10px 20px;
+  background: rgba(239, 68, 68, 0.12);
+  color: var(--danger);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: inherit;
+}
+
+.logout-button:hover {
+  background: rgba(239, 68, 68, 0.2);
+  border-color: rgba(239, 68, 68, 0.4);
+}
+
+.logout-button svg {
+  stroke-width: 2;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .account-tabs {
+    flex-direction: column;
+    border-radius: 8px;
+    margin-bottom: 20px;
+  }
+
+  .tab-button {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    justify-content: flex-start;
+    padding: 14px 16px;
+  }
+
+  .tab-button:last-child {
+    border-bottom: none;
+  }
+
+  .tab-button.active {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    border-left: 3px solid var(--accent);
+    margin-bottom: 0;
+  }
+
+  .account-content {
+    border-radius: 8px;
+  }
+
+  .posts-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .account-page {
+    padding: 0;
+  }
+
+  .account-tabs,
+  .account-content {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .settings-group,
+  .no-user-posts {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+}
